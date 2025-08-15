@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appu Portfolio Final</title>
+<style>
+/* Reset & Body */
+*{margin:0; padding:0; box-sizing:border-box;}
+body{font-family:Arial; scroll-behavior:smooth; transition:0.5s;}
+body.light{background:#f0f4f8; color:#000;}
+body.dark{background:#121212; color:#fff;}
+
+/* Navigation */
+nav{display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#333; color:#fff; position:sticky; top:0; z-index:100;}
+nav .logo{font-size:22px; font-weight:bold;}
+nav ul{display:flex; list-style:none;}
+nav ul li{margin-left:20px;}
+nav ul li a{color:#fff; text-decoration:none; transition:0.3s;}
+nav ul li a:hover, nav ul li a.active{color:#ff0;}
+.hamburger{display:none; cursor:pointer; font-size:28px;}
+@media(max-width:700px){
+  nav ul{display:none; flex-direction:column; width:100%; background:#444;}
+  nav ul.active{display:flex;}
+  nav ul li{margin:10px 0;}
+  .hamburger{display:block;}
+}
+
+/* Sections */
+section{padding:100px 20px; text-align:center; opacity:0; transform:translateY(50px); transition:all 0.8s ease; min-height:100vh;}
+section.active{opacity:1; transform:translateY(0);}
+
+/* Services */
+.services-container{display:flex; justify-content:center; gap:20px; flex-wrap:wrap;}
+.service-box{background:rgba(255,255,255,0.3); padding:20px; border-radius:15px; width:220px; transition:0.3s; backdrop-filter:blur(10px);}
+.service-box:hover{transform:scale(1.05);}
+
+/* Gallery */
+.gallery{display:flex; flex-wrap:wrap; justify-content:center; gap:15px;}
+.gallery img{width:250px; height:150px; object-fit:cover; border-radius:10px; cursor:pointer; transition:0.3s;}
+.gallery img:hover{transform:scale(1.1);}
+
+/* Lightbox */
+.lightbox{display:none; position:fixed; z-index:1000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;}
+.lightbox-img{max-width:90%; max-height:90%; border-radius:10px;}
+.close{position:absolute; top:20px; right:30px; font-size:40px; color:#fff; cursor:pointer;}
+
+/* Skills */
+.skills{max-width:500px; margin:20px auto; text-align:left;}
+.skill{margin-bottom:15px;}
+.skill-name{margin-bottom:5px;}
+.skill-bar{background:#ddd; border-radius:10px; overflow:hidden;}
+.skill-fill{height:15px; width:0; background:#4caf50; border-radius:10px; transition:width 1.5s;}
+
+/* Testimonials */
+.testimonials{max-width:700px; margin:20px auto; display:flex; gap:20px; overflow-x:auto; scroll-behavior:smooth;}
+.testimonial{flex:0 0 250px; background:rgba(255,255,255,0.3); padding:15px; border-radius:15px; transition:0.3s; backdrop-filter:blur(10px);}
+.testimonial:hover{transform:scale(1.05);}
+
+/* Contact Form */
+form{max-width:400px; margin:auto; display:flex; flex-direction:column; gap:10px;}
+input,textarea{padding:10px; border-radius:5px; border:none;}
+button{padding:10px; border:none; border-radius:10px; background:#333; color:#fff; cursor:pointer; transition:0.3s;}
+button:hover{background:#555; transform:scale(1.05);}
+
+/* Dark Mode Button */
+#toggleBtn{padding:10px 20px; cursor:pointer; margin:20px auto; display:block; border-radius:10px;}
+
+/* Footer */
+footer{background:#333; color:#fff; text-align:center; padding:20px;}
+footer a{color:#fff; margin:0 10px; text-decoration:none; transition:0.3s;}
+footer a:hover{color:#ff0;}
+</style>
+</head>
+<body class="light">
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">AppuPortfolio</div>
+  <div class="hamburger">&#9776;</div>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Sections -->
+<section id="home">
+  <h1>Welcome to My Portfolio</h1>
+  <p>I am Appu, a web developer creating stunning websites!</p>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services-container">
+    <div class="service-box"><h3>Web Design</h3><p>Modern & responsive designs.</p></div>
+    <div class="service-box"><h3>Web Development</h3><p>Full-stack functional websites.</p></div>
+    <div class="service-box"><h3>SEO & Marketing</h3><p>Improve website traffic & visibility.</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="gallery">
+    <img src="images/img1.jpg" alt="Portfolio 1">
+    <img src="images/img2.jpg" alt="Portfolio 2">
+    <img src="images/img3.jpg" alt="Portfolio 3">
+    <img src="images/img4.jpg" alt="Portfolio 4">
+    <img src="images/img5.jpg" alt="Portfolio 5">
+    <img src="images/img6.jpg" alt="Portfolio 6">
+    <img src="images/img7.jpg" alt="Portfolio 7">
+    <img src="images/img8.jpg" alt="Portfolio 8">
+    <img src="images/img9.jpg" alt="Portfolio 9">
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-img" src="" alt="Portfolio Full">
+</div>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><div class="skill-name">HTML</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill"><div class="skill-name">CSS</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill"><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial"><p>"Appu is talented and professional!"</p><strong>- Client A</strong></div>
+    <div class="testimonial"><p>"Amazing web solutions!"</p><strong>- Client B</strong></div>
+    <div class="testimonial"><p>"Highly recommend Appu for projects."</p><strong>- Client C</strong></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<button id="toggleBtn">Toggle Dark/Light Mode</button>
+
+<footer>
+  <p>&copy; 2025 AppuPortfolio</p>
+  <a href="#">Facebook</a>
+  <a href="#">Instagram</a>
+  <a href="#">LinkedIn</a>
+</footer>
+
+<script>
+// Hamburger menu
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('nav ul');
+hamburger.addEventListener('click', ()=>{navMenu.classList.toggle('active');});
+
+// Highlight active nav link
+const navLinks = document.querySelectorAll('nav ul li a');
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', ()=>{
+  navLinks.forEach(link=>link.classList.remove('active'));
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top <= 150 && rect.bottom >= 150){
+      document.querySelector(`nav ul li a[href="#${section.id}"]`).classList.add('active');
+    }
+  });
+});
+
+// Dark/Light Mode
+const btn = document.getElementById('toggleBtn');
+btn.addEventListener('click', ()=>{
+  document.body.classList.toggle('dark');
+  document.body.classList.toggle('light');
+});
+
+// Section fade-in
+window.addEventListener('scroll', ()=>{
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      section.classList.add('active');
+    }
+  });
+});
+
+// Skills Animation
+const skillFills = document.querySelectorAll('.skill-fill');
+window.addEventListener('scroll', ()=>{
+  skillFills.forEach(fill=>{
+    fill.style.width = fill.style.width;
+  });
+});
+
+// Contact Form Alert
+const form = document.querySelector('form');
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  alert('Message sent successfully!');
+  form.reset();
+});
+
+// Lightbox
+const images = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.querySelector('.lightbox-img');
+const closeBtn = document.querySelector('.close');
+
+images.forEach(img=>{
+  img.addEventListener('click', ()=>{
+    lightbox.style.display='flex';
+    lightboxImg.src=img.src;
+  });
+});
+
+closeBtn.addEventListener('click', ()=>{
+  lightbox.style.display='none';
+});
+
+lightbox.addEventListener('click', e=>{
+  if(e.target===lightbox) lightbox.style.display='none';
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appu Portfolio Final</title>
+<style>
+/* Reset & Body */
+*{margin:0; padding:0; box-sizing:border-box;}
+body{font-family:Arial; scroll-behavior:smooth; transition:0.5s;}
+body.light{background:#f0f4f8; color:#000;}
+body.dark{background:#121212; color:#fff;}
+
+/* Navigation */
+nav{display:flex; justify-content:space-between; align-items:center; padding:15px 20px; background:#333; color:#fff; position:sticky; top:0; z-index:100;}
+nav .logo{font-size:22px; font-weight:bold;}
+nav ul{display:flex; list-style:none;}
+nav ul li{margin-left:20px;}
+nav ul li a{color:#fff; text-decoration:none; transition:0.3s;}
+nav ul li a:hover, nav ul li a.active{color:#ff0;}
+.hamburger{display:none; cursor:pointer; font-size:28px;}
+@media(max-width:700px){
+  nav ul{display:none; flex-direction:column; width:100%; background:#444;}
+  nav ul.active{display:flex;}
+  nav ul li{margin:10px 0;}
+  .hamburger{display:block;}
+}
+
+/* Sections */
+section{padding:100px 20px; text-align:center; opacity:0; transform:translateY(50px); transition:all 0.8s ease; min-height:100vh;}
+section.active{opacity:1; transform:translateY(0);}
+
+/* Services */
+.services-container{display:flex; justify-content:center; gap:20px; flex-wrap:wrap;}
+.service-box{background:rgba(255,255,255,0.3); padding:20px; border-radius:15px; width:220px; transition:0.3s; backdrop-filter:blur(10px);}
+.service-box:hover{transform:scale(1.05);}
+
+/* Gallery */
+.gallery{display:flex; flex-wrap:wrap; justify-content:center; gap:15px;}
+.gallery img{width:250px; height:150px; object-fit:cover; border-radius:10px; cursor:pointer; transition:0.3s;}
+.gallery img:hover{transform:scale(1.1);}
+
+/* Lightbox */
+.lightbox{display:none; position:fixed; z-index:1000; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); justify-content:center; align-items:center;}
+.lightbox-img{max-width:90%; max-height:90%; border-radius:10px;}
+.close{position:absolute; top:20px; right:30px; font-size:40px; color:#fff; cursor:pointer;}
+
+/* Skills */
+.skills{max-width:500px; margin:20px auto; text-align:left;}
+.skill{margin-bottom:15px;}
+.skill-name{margin-bottom:5px;}
+.skill-bar{background:#ddd; border-radius:10px; overflow:hidden;}
+.skill-fill{height:15px; width:0; background:#4caf50; border-radius:10px; transition:width 1.5s;}
+
+/* Testimonials */
+.testimonials{max-width:700px; margin:20px auto; display:flex; gap:20px; overflow-x:auto; scroll-behavior:smooth;}
+.testimonial{flex:0 0 250px; background:rgba(255,255,255,0.3); padding:15px; border-radius:15px; transition:0.3s; backdrop-filter:blur(10px);}
+.testimonial:hover{transform:scale(1.05);}
+
+/* Contact Form */
+form{max-width:400px; margin:auto; display:flex; flex-direction:column; gap:10px;}
+input,textarea{padding:10px; border-radius:5px; border:none;}
+button{padding:10px; border:none; border-radius:10px; background:#333; color:#fff; cursor:pointer; transition:0.3s;}
+button:hover{background:#555; transform:scale(1.05);}
+
+/* Dark Mode Button */
+#toggleBtn{padding:10px 20px; cursor:pointer; margin:20px auto; display:block; border-radius:10px;}
+
+/* Footer */
+footer{background:#333; color:#fff; text-align:center; padding:20px;}
+footer a{color:#fff; margin:0 10px; text-decoration:none; transition:0.3s;}
+footer a:hover{color:#ff0;}
+</style>
+</head>
+<body class="light">
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">AppuPortfolio</div>
+  <div class="hamburger">&#9776;</div>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Sections -->
+<section id="home">
+  <h1>Welcome to My Portfolio</h1>
+  <p>I am Appu, a web developer creating stunning websites!</p>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <div class="services-container">
+    <div class="service-box"><h3>Web Design</h3><p>Modern & responsive designs.</p></div>
+    <div class="service-box"><h3>Web Development</h3><p>Full-stack functional websites.</p></div>
+    <div class="service-box"><h3>SEO & Marketing</h3><p>Improve website traffic & visibility.</p></div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <div class="gallery">
+    <img src="images/img1.jpg" alt="Portfolio 1">
+    <img src="images/img2.jpg" alt="Portfolio 2">
+    <img src="images/img3.jpg" alt="Portfolio 3">
+    <img src="images/img4.jpg" alt="Portfolio 4">
+    <img src="images/img5.jpg" alt="Portfolio 5">
+    <img src="images/img6.jpg" alt="Portfolio 6">
+    <img src="images/img7.jpg" alt="Portfolio 7">
+    <img src="images/img8.jpg" alt="Portfolio 8">
+    <img src="images/img9.jpg" alt="Portfolio 9">
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <span class="close">&times;</span>
+  <img class="lightbox-img" src="" alt="Portfolio Full">
+</div>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><div class="skill-name">HTML</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    <div class="skill"><div class="skill-name">CSS</div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill"><div class="skill-name">JavaScript</div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial"><p>"Appu is talented and professional!"</p><strong>- Client A</strong></div>
+    <div class="testimonial"><p>"Amazing web solutions!"</p><strong>- Client B</strong></div>
+    <div class="testimonial"><p>"Highly recommend Appu for projects."</p><strong>- Client C</strong></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<button id="toggleBtn">Toggle Dark/Light Mode</button>
+
+<footer>
+  <p>&copy; 2025 AppuPortfolio</p>
+  <a href="#">Facebook</a>
+  <a href="#">Instagram</a>
+  <a href="#">LinkedIn</a>
+</footer>
+
+<script>
+// Hamburger menu
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('nav ul');
+hamburger.addEventListener('click', ()=>{navMenu.classList.toggle('active');});
+
+// Highlight active nav link
+const navLinks = document.querySelectorAll('nav ul li a');
+const sections = document.querySelectorAll('section');
+window.addEventListener('scroll', ()=>{
+  navLinks.forEach(link=>link.classList.remove('active'));
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top <= 150 && rect.bottom >= 150){
+      document.querySelector(`nav ul li a[href="#${section.id}"]`).classList.add('active');
+    }
+  });
+});
+
+// Dark/Light Mode
+const btn = document.getElementById('toggleBtn');
+btn.addEventListener('click', ()=>{
+  document.body.classList.toggle('dark');
+  document.body.classList.toggle('light');
+});
+
+// Section fade-in
+window.addEventListener('scroll', ()=>{
+  sections.forEach(section=>{
+    const rect = section.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 100){
+      section.classList.add('active');
+    }
+  });
+});
+
+// Skills Animation
+const skillFills = document.querySelectorAll('.skill-fill');
+window.addEventListener('scroll', ()=>{
+  skillFills.forEach(fill=>{
+    fill.style.width = fill.style.width;
+  });
+});
+
+// Contact Form Alert
+const form = document.querySelector('form');
+form.addEventListener('submit',(e)=>{
+  e.preventDefault();
+  alert('Message sent successfully!');
+  form.reset();
+});
+
+// Lightbox
+const images = document.querySelectorAll('.gallery img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.querySelector('.lightbox-img');
+const closeBtn = document.querySelector('.close');
+
+images.forEach(img=>{
+  img.addEventListener('click', ()=>{
+    lightbox.style.display='flex';
+    lightboxImg.src=img.src;
+  });
+});
+
+closeBtn.addEventListener('click', ()=>{
+  lightbox.style.display='none';
+});
+
+lightbox.addEventListener('click', e=>{
+  if(e.target===lightbox) lightbox.style.display='none';
+});
+</script>
+
+</body>
+</html>
